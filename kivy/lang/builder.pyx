@@ -553,7 +553,7 @@ class BuilderBase(object):
         self._match_cache.clear()
         self._match_name_cache.clear()
 
-    def _apply_rule(self, object widget, object rule, object rootrule, dict template_ctx=None,
+    def _apply_rule(self, object widget, object rule, object rootrule, object template_ctx=None,
                       set ignored_consts=set(), list rule_children=None):
         # widget: the current instantiated widget
         # rule: the current rule
@@ -562,10 +562,9 @@ class BuilderBase(object):
         cdef dict rctx
         cdef dict _ids
         cdef object _root
-        cdef dict _new_ids
+        cdef object _new_ids  # Widget.ids is an ObservableDict, not an exact dict
         cdef str _key
         cdef object _value
-        cdef list crule_children
         
         # will collect reference to all the id in children
         assert rule not in self.rulectx
